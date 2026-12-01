@@ -1,0 +1,41 @@
+# Local-only personal blocklist (NEVER commit)
+.hygiene-local-blocklist.txt
+
+# Environment files (placeholder templates remain tracked)
+.env
+.env.*
+!.env.example
+!.env.sample
+!.env.template
+
+# Secrets, keys, cookies, databases, and binaries
+.secrets
+*cookie*
+id_rsa*
+id_ed25519*
+*.key
+*.pem
+*.pfx
+*.p12
+*.db
+*.sqlite
+*.sqlite3
+*.exe
+*.dll
+
+# Python caches & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

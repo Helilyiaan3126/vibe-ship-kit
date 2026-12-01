@@ -1,0 +1,38 @@
+# GitHub Actions CI template for vibe-ship-kit adopters.
+#
+# To enable cloud CI:
+#   1. Confirm your GitHub token or local git credentials include the `workflow` scope.
+#   2. Copy this file to `.github/workflows/ci.yml` and commit it.
+
+name: CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  hygiene-and-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run repository hygiene scan
+        run: python scripts/repo_hygiene.py --root .
+
+      - name: Run unit tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Run Gitleaks secret scan
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

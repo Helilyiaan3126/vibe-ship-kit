@@ -1,0 +1,30 @@
+# Local-only personal blocklist template for vibe-ship-kit
+#
+# Usage:
+#   1. Copy this file to `.hygiene-local-blocklist.txt` in your repository root.
+#   2. Ensure `.hygiene-local-blocklist.txt` is listed in `.gitignore` (never commit it).
+#   3. `scripts/repo_hygiene.py` automatically loads `<root>/.hygiene-local-blocklist.txt`
+#      when present, and blocks staging `.hygiene-local-blocklist.txt` itself.
+#
+# Syntax:
+#   - Lines starting with `#` and blank lines are ignored.
+#   - Plain text lines match case-insensitively as literal substrings.
+#   - `regex:<pattern>` compiles a Python regular expression as written.
+#   - `iregex:<pattern>` compiles a case-insensitive Python regular expression.
+#
+# Output safety:
+#   When a rule triggers, the scanner prints only `path:line: local_blocklist(line_N)`.
+#   It never echoes the matched text or the keyword from this file.
+
+# --- Personal handles, legal names, and old account IDs (examples) ---
+# my-personal-handle
+# my-legacy-github-login
+
+# --- Private clients, internal project codenames, and private repos ---
+# internal-client-codename
+# private-hf-dataset-slug
+
+# --- Custom regex patterns (examples) ---
+# regex:(?i)\bINTERNAL_PROJ_[0-9]{3,}\b
+# iregex:\bcompany-vpn-[a-z0-9-]+\.internal\b
+# regex:\b[1-9][0-9]{7,10}\b
