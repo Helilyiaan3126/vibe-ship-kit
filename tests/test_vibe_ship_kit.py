@@ -194,6 +194,12 @@ class HygieneScannerTests(unittest.TestCase):
             "app.db",
             "cache.sqlite",
             "cache.sqlite3",
+            "cache.sqlite-wal",
+            "cache.sqlite3-shm",
+            "cache.sqlite-journal",
+            "app.db-wal",
+            "app.db-shm",
+            "app.db-journal",
             "binary.exe",
             "native.dll",
         ]
@@ -212,6 +218,32 @@ class HygieneScannerTests(unittest.TestCase):
                 (root / allowed).write_text('API_KEY="placeholder"\n', encoding="utf-8")
             proc = run_hygiene(["--root", str(root)])
             self.assertEqual(proc.returncode, 0, proc.stderr)
+
+    def test_database_sidecars_ignored_and_force_staged_sidecar_blocked(self) -> None:
+        artifacts = [
+            "store.db-wal", "store.db-shm", "store.db-journal",
+            "store.sqlite3-wal", "store.sqlite-shm", "store.sqlite3-journal",
+            "store.sqlite.bak",
+        ]
+        for ignore in (REPO_ROOT / ".gitignore", REPO_ROOT / "templates" / ".gitignore.template"):
+            with self.subTest(ignore=ignore.name), tempfile.TemporaryDirectory() as tmp:
+                repo = Path(tmp)
+                self.assertEqual(run_git(repo, "init").returncode, 0)
+                shutil.copyfile(ignore, repo / ".gitignore")
+                for name in artifacts:
+                    (repo / name).touch()
+                (repo / "store.db.md").write_text("Database notes\n", encoding="utf-8")
+                self.assertEqual(run_git(repo, "add", ".").returncode, 0)
+                indexed = run_git(repo, "ls-files")
+                self.assertEqual(indexed.returncode, 0)
+                self.assertEqual(set(indexed.stdout.splitlines()), {".gitignore", "store.db.md"})
+                self.assertEqual(run_hygiene(["--root", str(repo), "--staged"]).returncode, 0)
+
+                self.assertEqual(run_git(repo, "add", "-f", *artifacts).returncode, 0)
+                proc = run_hygiene(["--root", str(repo), "--staged"])
+                self.assertEqual(proc.returncode, 1)
+                for name in artifacts:
+                    self.assertIn(f"{name}:0: forbidden_filename", proc.stderr)
 
     def test_oversized_file_default_and_custom_max_mb(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

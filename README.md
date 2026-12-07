@@ -5,7 +5,7 @@
 ![Visibility: Public](https://img.shields.io/badge/Visibility-Public-1f6feb)
 ![Python: 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776ab)
 ![Dependencies: Zero Stdlib Only](https://img.shields.io/badge/Dependencies-Zero%20Stdlib%20Only-0078d4)
-![Tests: 17 Passed](https://img.shields.io/badge/Tests-17%20Passed-2ea043)
+![Tests: 18 Passed](https://img.shields.io/badge/Tests-18%20Passed-2ea043)
 ![License: MIT](https://img.shields.io/badge/License-MIT-8957e5)
 
 > **一句话定位**：面向独立开发者与 Vibe Coder 的**零第三方依赖洁净室发仓与防泄密安检工具箱**。拉下本仓，5 分钟即可给任意项目配上「静态隐私/敏感文件/体积扫描 + 本地 `pre-commit` 双拦 + 个人敏感词本地隔离 + 双语开箱模板」。
@@ -86,7 +86,7 @@ flowchart TD
 | **私钥与加密库语句** | `BEGIN <TYPE> PRIVATE KEY`、`SQLCipher PRAGMA key` 赋值语句 | 覆盖常见 RSA / EC / OpenSSH 私钥头 |
 | **硬编码敏感赋值** | `api_key` / `password` / `secret_key` / `access_token` / `auth_token` 等非占位符字面量赋值 | 自动放行 `your-api-key`、`<...>`、`${...}`、`placeholder`、`fake-test-key` 等安全占位符 |
 | **本机环境与私有网络** | Windows 用户目录路径（`<DRIVE>:\Users\<name>`）、`DESKTOP-*` 主机名、RFC 6598（CGNAT `100.64.x.x/10`）与 `*.ts.net` 域名 | 防止暴露本机用户名与内网拓扑 |
-| **危险文件名** | `.env`（含 `.env.*`，仅放行 `.env.example` / `.env.sample` / `.env.template`）、`.hygiene-local-blocklist.txt`、`*cookie*`、`.secrets`、`id_rsa*`、`id_ed25519*`、`*.key`、`*.pem`、`*.pfx`、`*.p12`、`*.db`、`*.sqlite*`、`*.exe`、`*.dll` | 按文件名即时阻断，无需读入大文件 |
+| **危险文件名** | `.env`（含 `.env.*`，仅放行 `.env.example` / `.env.sample` / `.env.template`）、`.hygiene-local-blocklist.txt`、`*cookie*`、`.secrets`、`id_rsa*`、`id_ed25519*`、`*.key`、`*.pem`、`*.pfx`、`*.p12`、`*.db`、`*.db-wal`、`*.db-shm`、`*.db-journal`、`*.sqlite*`、`*.exe`、`*.dll` | 按文件名即时阻断，无需读入大文件 |
 | **超大文件体积拦截** | 默认单文件 `> 5.0 MiB`（`--max-mb` 可调） | 避免视频、模型权重、归档包污染 Git 对象库 |
 
 ---
@@ -203,7 +203,7 @@ vibe-ship-kit/
 │   ├── LICENSE.MIT              # 通用 MIT 协议模板
 │   └── .env.example             # 安全占位符环境变量模板
 ├── tests/
-│   └── test_vibe_ship_kit.py    # 17 项行为级标准库单测（含真实 git commit 端到端测试）
+│   └── test_vibe_ship_kit.py    # 18 项行为级标准库单测（含真实 git commit 端到端测试）
 ├── .github/
 │   ├── PULL_REQUEST_TEMPLATE.md # 本仓 PR 模板
 │   └── ci.yml.example           # 本仓 CI 模板（刻意不放 .github/workflows/，防 token 缺 workflow scope）
@@ -217,7 +217,7 @@ vibe-ship-kit/
 └── .gitattributes               # 跨平台换行约定（.sh / .py 锁定 LF）
 ```
 
-**严禁入库的本地运行期文件**：`.hygiene-local-blocklist.txt`、`.env` / `.env.*`（模板除外）、`.secrets`、`*cookie*`、`id_rsa*`、`id_ed25519*`、`*.key`、`*.pem`、`*.pfx`、`*.p12`、`*.db`、`*.sqlite*`、`*.exe`、`*.dll`。
+**严禁入库的本地运行期文件**：`.hygiene-local-blocklist.txt`、`.env` / `.env.*`（模板除外）、`.secrets`、`*cookie*`、`id_rsa*`、`id_ed25519*`、`*.key`、`*.pem`、`*.pfx`、`*.p12`、`*.db`、`*.db-wal`、`*.db-shm`、`*.db-journal`、`*.sqlite*`、`*.exe`、`*.dll`。
 
 ---
 

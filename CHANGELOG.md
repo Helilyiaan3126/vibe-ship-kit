@@ -2,6 +2,12 @@
 
 本文件按 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/) 风格记录 `vibe-ship-kit` 的可见变更。
 
+## [Unreleased]
+
+### 修复
+
+- 扫描器、仓库和模板的 Git 忽略规则现覆盖 `*.sqlite*`、`*.db-wal`、`*.db-shm` 和 `*.db-journal`，避免 SQLite 事务文件随提交公开。
+
 ## [0.1.0] - 2026-12-01
 
 ### 新增
