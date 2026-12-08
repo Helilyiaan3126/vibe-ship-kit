@@ -5,7 +5,7 @@ English | [简体中文](./README.md)
 ![Visibility: Public](https://img.shields.io/badge/Visibility-Public-1f6feb)
 ![Python: 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776ab)
 ![Dependencies: Zero Stdlib Only](https://img.shields.io/badge/Dependencies-Zero%20Stdlib%20Only-0078d4)
-![Tests: 17 Passed](https://img.shields.io/badge/Tests-17%20Passed-2ea043)
+![Tests: 18 Passed](https://img.shields.io/badge/Tests-18%20Passed-2ea043)
 ![License: MIT](https://img.shields.io/badge/License-MIT-8957e5)
 
 > **What it is**: A **zero-dependency clean-room GitHub shipping kit** for solo developers and vibe coders. Clone it once and add a stdlib static secret/PII/size scanner, cross-platform `pre-commit` dual guardrails, local-only personal blocklist isolation, and bilingual project templates to any repository in five minutes.
@@ -84,7 +84,7 @@ Hardcoding personal usernames, legacy accounts, or private org names inside a sh
 | **Private keys & SQLCipher** | `BEGIN <TYPE> PRIVATE KEY`, SQLCipher `PRAGMA key` assignments | Covers RSA, EC, and OpenSSH headers |
 | **Hardcoded assignments** | Non-placeholder string values assigned to `api_key`, `password`, `passwd`, `secret_key`, `enc_key`, `access_token`, `auth_token`, `passphrase_hex` | Allows `your-api-key`, `<...>`, `${...}`, `placeholder`, `fake-test-key`, `example`, `dummy`, `redacted` |
 | **Machine paths & private overlays** | Windows user paths (`<DRIVE>:\Users\<name>`), `DESKTOP-*` hostnames, RFC 6598 CGNAT (`100.64.x.x/10`), `*.ts.net` domains | Prevents leaking hostnames and tailnet topology |
-| **Dangerous filenames** | `.env` and `.env.*` (allowing `.env.example`, `.env.sample`, `.env.template`), `.hygiene-local-blocklist.txt`, `*cookie*`, `.secrets`, `id_rsa*`, `id_ed25519*`, `*.key`, `*.pem`, `*.pfx`, `*.p12`, `*.db`, `*.sqlite*`, `*.exe`, `*.dll` | Rejected by name before reading content |
+| **Dangerous filenames** | `.env` and `.env.*` (allowing `.env.example`, `.env.sample`, `.env.template`), `.hygiene-local-blocklist.txt`, `*cookie*`, `.secrets`, `id_rsa*`, `id_ed25519*`, `*.key`, `*.pem`, `*.pfx`, `*.p12`, `*.db`, `*.db-wal`, `*.db-shm`, `*.db-journal`, `*.sqlite*`, `*.exe`, `*.dll` | Rejected by name before reading content |
 | **File size limit** | Default `> 5.0 MiB` (`--max-mb` configurable) | Keeps binaries, videos, and weights out of Git |
 
 ---
@@ -194,7 +194,7 @@ vibe-ship-kit/
 │   ├── LICENSE.MIT              # Generic MIT license template
 │   └── .env.example             # Placeholder-only env template
 ├── tests/
-│   └── test_vibe_ship_kit.py    # 17 stdlib unittest cases (including live git commit hook tests)
+│   └── test_vibe_ship_kit.py    # 18 stdlib unittest cases (including live git commit hook tests)
 ├── .github/
 │   ├── PULL_REQUEST_TEMPLATE.md # Repository PR template
 │   └── ci.yml.example           # Example CI workflow (kept outside .github/workflows/)
@@ -208,7 +208,7 @@ vibe-ship-kit/
 └── .gitattributes               # Cross-platform line-ending policy
 ```
 
-**Never tracked in Git**: `.hygiene-local-blocklist.txt`, `.env` / `.env.*` (except templates), `.secrets`, `*cookie*`, `id_rsa*`, `id_ed25519*`, `*.key`, `*.pem`, `*.pfx`, `*.p12`, `*.db`, `*.sqlite*`, `*.exe`, `*.dll`.
+**Never tracked in Git**: `.hygiene-local-blocklist.txt`, `.env` / `.env.*` (except templates), `.secrets`, `*cookie*`, `id_rsa*`, `id_ed25519*`, `*.key`, `*.pem`, `*.pfx`, `*.p12`, `*.db`, `*.db-wal`, `*.db-shm`, `*.db-journal`, `*.sqlite*`, `*.exe`, `*.dll`.
 
 ---
 

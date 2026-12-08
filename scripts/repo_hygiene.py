@@ -44,8 +44,13 @@ FORBIDDEN_NAME_GLOBS = (
     "*.p12",
     "*.key",
     "*.db",
+    "*.db-wal",
+    "*.db-shm",
+    "*.db-journal",
+    # Keep the existing rule names for database files in scanner output.
     "*.sqlite",
     "*.sqlite3",
+    "*.sqlite*",
     "*.exe",
     "*.dll",
 )
